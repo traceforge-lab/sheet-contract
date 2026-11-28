@@ -2,6 +2,32 @@
 
 Check XLSX data against a versioned contract and report failures with cell addresses. Run it in Claude Code or directly from the terminal. The tool reads local files and writes a JSON report to stdout.
 
+## At a glance
+
+| Input | Output | Best for |
+|---|---|---|
+| XLSX + JSON contract | Cell-specific JSON findings | Repeatable spreadsheet validation |
+
+```mermaid
+flowchart LR
+ A[Workbook] --> C[Validate saved values]
+ B[JSON contract] --> C
+ C --> D[Cell-level findings]
+```
+
+## Example impact
+
+The documented example contains three findings. Assuming an unchecked workbook is passed onward without review, and an operator reviews every reported finding when using the plugin:
+
+```text
+Known findings left unreviewed (lower is better)
+Without checks   ███  3
+With review           0
+```
+
+This is a fixture-based scenario, not a measured benchmark. SheetContract reports errors rather than fixing them. A careful manual review can also reach zero.
+
+
 ## Install
 
 Use Python 3.10 or newer. Install the commands into a virtual environment and keep that environment active when starting Claude Code. You can also use `pipx install .` for a persistent command on your PATH.
