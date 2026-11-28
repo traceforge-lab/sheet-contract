@@ -1,0 +1,13 @@
+{
+  "name": "traceforge-sheet-contract",
+  "owner": {
+    "name": "TraceForge Lab"
+  },
+  "description": "Check XLSX data against a versioned contract and report failures with cell addresses.",
+  "plugins": [
+    {
+      "name": "sheet-contract",
+      "source": "./plugins/sheet-contract"
+    }
+  ]
+}
